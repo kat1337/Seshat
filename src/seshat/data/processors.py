@@ -9,7 +9,10 @@ import re
 import unicodedata
 from pathlib import Path
 
-from seshat.data.loaders import DictionaryEntry, ParallelSentence
+from seshat.data.schemas import DictionaryEntry, TranslationPair
+
+# Backward-compatible alias
+ParallelSentence = TranslationPair
 
 logger = logging.getLogger(__name__)
 
@@ -72,12 +75,12 @@ def clean_dictionary_entries(
 
 
 def clean_parallel_sentences(
-    sentences: list[ParallelSentence],
+    sentences: list[TranslationPair],
     min_source_words: int = 2,
     max_source_words: int = 200,
     min_length_ratio: float = 0.2,
     max_length_ratio: float = 5.0,
-) -> list[ParallelSentence]:
+) -> list[TranslationPair]:
     """Clean and filter parallel sentence pairs.
 
     Applies heuristic filters to remove likely misaligned or problematic pairs.
@@ -93,7 +96,7 @@ def clean_parallel_sentences(
         Filtered list of parallel sentences.
     """
     seen: set[tuple[str, str]] = set()
-    cleaned: list[ParallelSentence] = []
+    cleaned: list[TranslationPair] = []
 
     for pair in sentences:
         src = clean_text(pair.source)
@@ -130,7 +133,7 @@ def clean_parallel_sentences(
             continue
 
         cleaned.append(
-            ParallelSentence(
+            TranslationPair(
                 source=src,
                 target=tgt,
                 domain=pair.domain,
@@ -169,7 +172,7 @@ def align_bitext(
     source_text: str,
     target_text: str,
     method: str = "sentence",
-) -> list[ParallelSentence]:
+) -> list[TranslationPair]:
     """Attempt to align two text blocks into parallel sentences.
 
     Simple sentence-count-based alignment. For better results, use
@@ -186,7 +189,7 @@ def align_bitext(
     src_sentences = segment_sentences(source_text)
     tgt_sentences = segment_sentences(target_text)
 
-    pairs: list[ParallelSentence] = []
+    pairs: list[TranslationPair] = []
 
     if method == "sentence":
         # Simple 1:1 alignment — only works if texts are already sentence-aligned
@@ -200,7 +203,7 @@ def align_bitext(
 
         for src, tgt in zip(src_sentences[:min_len], tgt_sentences[:min_len]):
             pairs.append(
-                ParallelSentence(
+                TranslationPair(
                     source=src,
                     target=tgt,
                     confidence=0.7,  # Lower confidence for auto-alignment
@@ -212,7 +215,7 @@ def align_bitext(
 
 def compute_data_statistics(
     dictionary: list[DictionaryEntry],
-    parallel: list[ParallelSentence],
+    parallel: list[TranslationPair],
     monolingual: list,
 ) -> dict:
     """Compute statistics about the loaded dataset for reporting."""

@@ -7,25 +7,28 @@ by creating valid training variations without corrupting meaning.
 import logging
 import random
 
-from seshat.data.loaders import DictionaryEntry, ParallelSentence
+from seshat.data.schemas import DictionaryEntry, TranslationPair
+
+# Backward-compatible alias
+ParallelSentence = TranslationPair
 
 logger = logging.getLogger(__name__)
 
 
 def augment_with_context_variation(
-    sentences: list[ParallelSentence],
+    sentences: list[TranslationPair],
     lang_name: str,
     bridge_name: str,
     multiplier: int = 3,
     seed: int = 42,
-) -> list[ParallelSentence]:
+) -> list[TranslationPair]:
     """Create variations by changing the instruction context around the same content.
 
     This doesn't change the actual translation data, only the framing,
     teaching the model to respond to different phrasings of the same request.
     """
     rng = random.Random(seed)
-    augmented: list[ParallelSentence] = list(sentences)  # Keep originals
+    augmented: list[TranslationPair] = list(sentences)  # Keep originals
 
     context_templates = [
         "Please translate this {lang} text: {src}",
@@ -44,7 +47,7 @@ def augment_with_context_variation(
                 bridge=bridge_name,
             )
             augmented.append(
-                ParallelSentence(
+                TranslationPair(
                     source=new_source,
                     target=pair.target,
                     domain=pair.domain,
@@ -91,10 +94,10 @@ def augment_dictionary_with_phrases(
 
 
 def create_curriculum_subsets(
-    sentences: list[ParallelSentence],
+    sentences: list[TranslationPair],
     easy_max_words: int = 8,
     medium_max_words: int = 20,
-) -> dict[str, list[ParallelSentence]]:
+) -> dict[str, list[TranslationPair]]:
     """Split parallel sentences into difficulty tiers for curriculum learning.
 
     Shorter, simpler sentences are learned first, gradually increasing
@@ -108,9 +111,9 @@ def create_curriculum_subsets(
     Returns:
         Dict with keys 'easy', 'medium', 'hard' containing sentence lists.
     """
-    easy: list[ParallelSentence] = []
-    medium: list[ParallelSentence] = []
-    hard: list[ParallelSentence] = []
+    easy: list[TranslationPair] = []
+    medium: list[TranslationPair] = []
+    hard: list[TranslationPair] = []
 
     for pair in sentences:
         word_count = len(pair.source.split())

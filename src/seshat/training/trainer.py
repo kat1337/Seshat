@@ -28,7 +28,7 @@ class SeshatTrainingConfig:
     """Consolidated training configuration."""
 
     # Model
-    base_model: str = "Qwen/Qwen3-8B"
+    base_model: str = "Qwen/Qwen3.5-9B"
     torch_dtype: str = "bfloat16"
     attn_implementation: str = "sdpa"
     trust_remote_code: bool = True

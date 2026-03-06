@@ -1,0 +1,16 @@
+headword,translation,part_of_speech,phonetic,morpheme_breakdown,example,example_target,notes,semantic_domain
+yaku,agua,noun,ja.ku,yaku,yaku hatun,el agua es grande,fundamental vocabulary,nature
+killa,luna,noun,ki.ʎa,killa,killa llipiy,la luna brilla,celestial body,nature
+inti,sol,noun,in.ti,inti,inti lluqsimun,el sol sale,,nature
+allqu,perro,noun,aʎ.qu,allqu,allqu waqan,el perro ladra,,daily_life
+wasi,casa,noun,wa.si,wasi,hatun wasi,casa grande,,daily_life
+mikuy,comer,verb,mi.kuj,miku-y,mikhuni sarata,como maíz,root: miku + infinitive -y,daily_life
+puñuy,dormir,verb,pu.ɲuj,puñu-y,puñuni wasiypi,duermo en mi casa,,daily_life
+rimay,hablar,verb,ri.maj,rima-y,rimanki qhichwata,hablas quechua,,daily_life
+hatun,grande,adjective,ha.tun,hatun,hatun urqu,montaña grande,,general
+huch'uy,pequeño,adjective,huʧ'.uj,huch'uy,huch'uy wawa,niño pequeño,,kinship
+sumaq,hermoso,adjective,su.maq,sumaq,sumaq warmi,mujer hermosa,,general
+runa,persona,noun,ru.na,runa,tukuy runa,todas las personas,,general
+pacha,tierra/tiempo,noun,pa.ʧa,pacha,kay pacha,esta tierra/este tiempo,polysemous: earth + time,nature
+ñuqa,yo,pronoun,ɲu.qa,ñuqa,ñuqa kani,yo soy,,general
+qam,tú,pronoun,qam,qam,qam kanki,tú eres,,general

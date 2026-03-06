@@ -2,13 +2,15 @@
 # Override per-language or per-hardware with additional config files
 
 model:
-  base_model: "Qwen/Qwen3-80B"  # HuggingFace model ID
-  # Smaller alternatives for development:
-  # base_model: "Qwen/Qwen3-8B"
-  # base_model: "Qwen/Qwen3-32B"
+  base_model: "Qwen/Qwen3.5-27B"  # HuggingFace model ID — best fit for 128GB unified
+  # Qwen 3.5 alternatives (from smallest to largest):
+  # base_model: "Qwen/Qwen3.5-4B"     # ~8 GB — pipeline validation
+  # base_model: "Qwen/Qwen3.5-9B"     # ~15 GB — quick experiments
+  # base_model: "Qwen/Qwen3.5-27B"    # ~30 GB — RECOMMENDED for production
+  # base_model: "Qwen/Qwen3.5-35B-A3B"  # MoE — efficient inference, experimental for training
   torch_dtype: "bfloat16"
   trust_remote_code: true
-  attn_implementation: "sdpa"  # or "flash_attention_2" if supported
+  attn_implementation: "sdpa"  # Flash Attention 2 not available on RDNA 3.5, use sdpa
 
 quantization:
   load_in_4bit: true

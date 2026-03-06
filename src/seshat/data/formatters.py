@@ -10,12 +10,15 @@ from pathlib import Path
 
 from datasets import Dataset
 
-from seshat.data.loaders import (
+from seshat.data.schemas import (
     DictionaryEntry,
     LanguageConfig,
     MonolingualText,
-    ParallelSentence,
+    TranslationPair,
 )
+
+# Backward-compatible alias
+ParallelSentence = TranslationPair
 
 logger = logging.getLogger(__name__)
 
@@ -154,7 +157,7 @@ def format_dictionary_entries(
 
 
 def format_parallel_sentences(
-    sentences: list[ParallelSentence],
+    sentences: list[TranslationPair],
     lang_config: LanguageConfig,
     augment: bool = True,
     seed: int = 42,
@@ -212,7 +215,7 @@ def format_parallel_sentences(
 
 
 def format_analysis_examples(
-    sentences: list[ParallelSentence],
+    sentences: list[TranslationPair],
     lang_config: LanguageConfig,
     analyses: list[str] | None = None,
     seed: int = 42,

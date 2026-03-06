@@ -1,15 +1,24 @@
 # Hardware-specific overrides for AMD AI MAX+ 395 (128GB unified memory)
 # These override values in base_qlora.yaml
+#
+# GPU: RDNA 3.5 iGPU (gfx1151), 40 CUs, up to 60 TFLOPS
+# Memory: 128 GB LPDDR5X-8000 unified (shared CPU+GPU)
+# ROCm: 7.2+ with gfx11-generic ISA target
 
 hardware:
   name: "AMD AI MAX+ 395"
   unified_memory_gb: 128
-  gpu_type: "RDNA 3.5 iGPU"
-  rocm_version: "6.2+"  # Verify with rocm-smi
+  gpu_type: "RDNA 3.5 iGPU (gfx1151)"
+  rocm_version: "7.2+"  # Verify with: rocminfo | grep gfx
 
 # Memory-conservative settings for unified memory
 # The OS + model + gradients + optimizer states all share the 128GB
-# Budget: ~50GB model (4-bit 80B) + ~20GB training overhead + ~30GB OS/buffer
+#
+# Memory budget estimates (QLoRA 4-bit):
+#   Qwen 3.5 4B:  ~3 GB model + ~5 GB overhead  = ~8 GB   (very comfortable)
+#   Qwen 3.5 9B:  ~6 GB model + ~10 GB overhead  = ~16 GB  (comfortable)
+#   Qwen 3.5 27B: ~16 GB model + ~20 GB overhead = ~36 GB  (recommended max)
+#   OS + system:  ~8-12 GB reserved
 training:
   per_device_train_batch_size: 1
   gradient_accumulation_steps: 16
@@ -17,19 +26,41 @@ training:
   optim: "paged_adamw_8bit"
   bf16: true
   dataloader_num_workers: 2    # Don't over-parallelize on shared memory
-  max_seq_length: 1024         # Reduce if OOM; increase if stable
+  max_seq_length: 2048         # Reduce to 1024 if OOM on 27B
 
-# If using the 32B model instead, you have more headroom:
+# If using the 9B model, you have more headroom:
 # training:
 #   per_device_train_batch_size: 2
 #   gradient_accumulation_steps: 8
 #   max_seq_length: 2048
 
-# ROCm-specific notes:
-# - Install PyTorch ROCm: pip install torch --index-url https://download.pytorch.org/whl/rocm6.2
-# - Verify GPU detected: python -c "import torch; print(torch.cuda.is_available())"  
-#   (ROCm uses the CUDA compatibility layer, so torch.cuda functions work)
-# - Monitor memory: watch -n1 rocm-smi
-# - If bitsandbytes fails, try: pip install bitsandbytes --prefer-binary
-#   or use the GPTQ fallback path in seshat
-# - Flash Attention 2 may not be available on RDNA 3.5 — use sdpa instead
+# ROCm 7.2 setup for Strix Halo (gfx1151):
+#
+# 1. Install ROCm 7.2:
+#    See https://rocm.docs.amd.com/en/latest/how-to/system-optimization/strixhalo.html
+#
+# 2. Install PyTorch with ROCm:
+#    pip install torch --index-url https://download.pytorch.org/whl/rocm6.3
+#    (ROCm 7.2 PyTorch wheels may use rocm6.3 index — check PyTorch docs)
+#
+# 3. Verify GPU detected:
+#    python -c "import torch; print(torch.cuda.is_available())"
+#    # ROCm uses CUDA compatibility layer, so torch.cuda works
+#
+# 4. Verify gfx1151 target:
+#    rocminfo | grep gfx
+#    # Should show: gfx1151 or gfx11-generic
+#
+# 5. Monitor memory during training:
+#    watch -n1 rocm-smi
+#
+# 6. If bitsandbytes fails on ROCm:
+#    pip install bitsandbytes --prefer-binary
+#    # Or build from source with ROCm support
+#
+# 7. Flash Attention 2 is NOT available on RDNA 3.5
+#    Use attn_implementation: "sdpa" (Scaled Dot Product Attention) instead
+#
+# 8. Environment variables for ROCm on Strix Halo:
+#    export HSA_OVERRIDE_GFX_VERSION=11.0.0  # If gfx1151 not recognized
+#    export PYTORCH_HIP_ALLOC_CONF=expandable_segments:True  # Better memory management

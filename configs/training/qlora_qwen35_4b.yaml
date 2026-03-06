@@ -1,0 +1,72 @@
+# QLoRA fine-tuning config for Qwen 3.5 4B
+# Lightweight model for rapid prototyping and pipeline validation
+# Expected memory usage: ~8-12 GB for training
+# Perfect for: validating the pipeline before scaling up
+
+inherit: "../base.yaml"
+
+model:
+  name: "Qwen/Qwen3.5-4B"
+  revision: "main"
+  trust_remote_code: true
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_use_double_quant: true
+
+lora:
+  r: 64
+  lora_alpha: 128
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  output_dir: "models/adapters/qwen35-4b-seshat"
+  num_train_epochs: 5                 # Small model benefits from more epochs
+  per_device_train_batch_size: 4      # Plenty of memory headroom
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4      # Effective batch size = 16
+  gradient_checkpointing: true
+  learning_rate: 3.0e-4               # Can be more aggressive with small model
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  max_seq_length: 2048
+  fp16: false
+  bf16: true
+  logging_steps: 10
+  eval_strategy: "steps"
+  eval_steps: 100
+  save_strategy: "steps"
+  save_steps: 100
+  save_total_limit: 3
+  seed: 42
+  dataloader_num_workers: 4
+
+data:
+  train_file: "data/training/train.jsonl"
+  val_file: "data/training/val.jsonl"
+  test_file: "data/training/test.jsonl"
+  chat_template: "qwen"
+
+evaluation:
+  metrics: ["bleu", "chrf", "perplexity"]
+  test_translation_pairs: "data/training/test.jsonl"
+  num_generation_samples: 50
+
+tracking:
+  backend: "mlflow"
+  experiment_name: "seshat-qwen35-4b"
+  log_model: false

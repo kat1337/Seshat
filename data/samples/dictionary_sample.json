@@ -1,0 +1,73 @@
+[
+  {
+    "headword": "yaku",
+    "translation": "agua",
+    "part_of_speech": "noun",
+    "phonetic": "ja.ku",
+    "morpheme_breakdown": "yaku",
+    "example_source": "yaku hatun",
+    "example_target": "el agua es grande",
+    "notes": "fundamental vocabulary",
+    "semantic_domain": "nature",
+    "variants": ["yacu"],
+    "related_forms": ["yakukuna", "yakucha"],
+    "confidence": 1.0
+  },
+  {
+    "headword": "killa",
+    "translation": "luna",
+    "part_of_speech": "noun",
+    "phonetic": "ki.ʎa",
+    "morpheme_breakdown": "killa",
+    "example_source": "killa llipiy",
+    "example_target": "la luna brilla",
+    "notes": "also used for 'month'",
+    "semantic_domain": "nature",
+    "variants": ["quilla"],
+    "related_forms": ["killakuna"],
+    "confidence": 1.0
+  },
+  {
+    "headword": "mikuy",
+    "translation": "comer",
+    "part_of_speech": "verb",
+    "phonetic": "mi.kuj",
+    "morpheme_breakdown": "miku-y (root: miku, infinitive: -y)",
+    "example_source": "mikhuni sarata",
+    "example_target": "como maíz",
+    "notes": "root: miku; conjugates with person suffixes",
+    "semantic_domain": "daily_life",
+    "variants": [],
+    "related_forms": ["mikhuni", "mikhunki", "mikhun", "mikhunchik"],
+    "confidence": 1.0
+  },
+  {
+    "headword": "wasikuna",
+    "translation": "casas",
+    "part_of_speech": "noun",
+    "phonetic": "wa.si.ku.na",
+    "morpheme_breakdown": "wasi-kuna (house-PL)",
+    "example_source": "wasikuna hatunkuna",
+    "example_target": "las casas son grandes",
+    "notes": "-kuna is the plural suffix",
+    "semantic_domain": "daily_life",
+    "variants": [],
+    "related_forms": ["wasi"],
+    "confidence": 1.0
+  },
+  {
+    "headword": "pacha",
+    "translation": "tierra; tiempo; mundo",
+    "part_of_speech": "noun",
+    "phonetic": "pa.ʧa",
+    "morpheme_breakdown": "pacha",
+    "example_source": "kay pacha sumaqmi",
+    "example_target": "esta tierra es hermosa",
+    "notes": "polysemous: can mean earth, time, world, or age depending on context",
+    "semantic_domain": "nature",
+    "variants": [],
+    "related_forms": ["pachamama", "pachakuti"],
+    "confidence": 1.0,
+    "culturally_sensitive": true
+  }
+]
